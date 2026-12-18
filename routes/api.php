@@ -12,3 +12,11 @@ Route::prefix('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
     });
 });
+
+Route::middleware(['auth:sanctum', 'role:admin'])->prefix('admin')->group(function () {
+    Route::get('/ping-admin', fn () => response()->json(['message' => 'Accès admin OK']));
+});
+
+Route::middleware(['auth:sanctum', 'role:redacteur_en_chef,editeur'])->prefix('admin')->group(function () {
+    Route::get('/ping-redaction', fn () => response()->json(['message' => 'Accès rédaction OK']));
+});

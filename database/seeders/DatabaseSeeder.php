@@ -5,7 +5,6 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -22,6 +21,18 @@ class DatabaseSeeder extends Seeder
             'password' => 'ChangeMoi123!',
             'role' => 'admin',
         ]);
+
+        // Comptes de test (à supprimer avant la production)
+        $roles = ['redacteur_en_chef', 'editeur', 'journaliste', 'moderateur'];
+
+        foreach ($roles as $role) {
+            User::create([
+                'name' => ucfirst(str_replace('_', ' ', $role)),
+                'email' => $role . '@geoactu.sn',
+                'password' => 'ChangeMoi123!',
+                'role' => $role,
+            ]);
+        }
 
         $this->call(CategorySeeder::class);
     }
