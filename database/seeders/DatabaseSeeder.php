@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Administrateur',
             'email' => 'admin@geoactu.sn',
-            'password' => Hash::make('ChangeMoi123!'),
+            'password' => 'ChangeMoi123!',
             'role' => 'admin',
         ]);
 
